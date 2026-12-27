@@ -10,7 +10,7 @@ function App()
   const folderRef = useRef(null);
 
   const addFiles = (selectedFiles) => {
-    const allowed = /\.(html|css|js)$/i;
+    const allowed = /\.(html|css|js|png|jpe?g)$/i;
 
     const selected = Array.from(selectedFiles);
     const valid = selected.filter((file) => allowed.test(file.name));
@@ -242,7 +242,7 @@ function App()
               ref={fileRef}
               type="file"
               multiple
-              accept=".html,.css,.js"
+              accept=".html,.css,.js, .png, .jpg, .jpeg"
               hidden
               onChange={(event) => {
                 addFiles(event.target.files);
