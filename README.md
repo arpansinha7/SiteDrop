@@ -56,8 +56,6 @@
              (Deployment URL)
                    |
                    v
-                   |
-                   v
               Website URL
                    |
                    v
@@ -185,6 +183,13 @@ The S3 bucket should remain private, with public access blocked. Configure the b
 - [ ] Improved upload progress tracking
 
 ---
+
+## 🤝 Contributing
+
+Contributions are always welcome! If you'd like to improve SiteDrop, feel free to fork the repository, make your changes, and submit a pull request. Every contribution is appreciated! ❤️
+
+---
+
 **Built with curiosity, code, and AWS. ❤️**
 
 ---
