@@ -20,6 +20,7 @@ const s3 = new S3Client({
 
 const upload = multer({
   storage: multer.memoryStorage(),
+  preservePath: true,
   limits:{
     fileSize: 5*1024*1024,
     files: 50
@@ -42,7 +43,10 @@ function getSafeFilePath(originalname)
   const normalized = originalname.replace(/\\/g, "/");
   const parts = normalized.split("/");
 
-  if(normalized.startsWith("/") || parts.some(part => part === ".." || part === "")) 
+  if(normalized.startsWith("/") || 
+  /^[a-zA-Z]:/.test(normalized) ||  
+  /[\x00-\x1f\x7f]/.test(normalized) ||
+  parts.some(part => part === ".." || part === "." || part === "" || part.includes(":"))) 
   {
     throw new Error("Invalid file path.");
   }
@@ -68,7 +72,7 @@ app.post("/upload", upload.array("websiteFiles", 50), async (req, res) => {
       }
 
 
-      const validatedFiles = files.map(file => {
+      let validatedFiles = files.map(file => {
         const relativePath = getSafeFilePath(file.originalname);
         const extension = path.posix.extname(relativePath).toLowerCase();
         const contentType = allowedTypes[extension];
@@ -80,6 +84,27 @@ app.post("/upload", upload.array("websiteFiles", 50), async (req, res) => {
         return { file, relativePath, contentType };
       });
 
+      const firstFolders = validatedFiles.map(item =>
+        item.relativePath.split('/')[0]
+      );
+
+      const allFilesHaveFolderPath = validatedFiles.every(item => 
+        item.relativePath.includes('/')
+      );
+
+      const commonFolder = firstFolders.every(folder =>
+        folder === firstFolders[0]
+      );
+
+      if(allFilesHaveFolderPath && commonFolder)
+      {
+        const folderName = firstFolders[0];
+
+        validatedFiles = validatedFiles.map(item => ({
+            ...item, 
+            relativePath: item.relativePath.slice(folderName.length + 1)
+        }));
+      }
 
       const indexFile = validatedFiles.find(item => item.relativePath.toLowerCase() === "index.html");
 
