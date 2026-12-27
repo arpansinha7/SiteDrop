@@ -45,4 +45,26 @@ function App()
 
     setStatus("idle");
   };
+
+  const removeFile = (index) => {
+    setFiles((previousFiles) => previousFiles.filter((_, i) => i != index));
+    setStatus("idle");
+    setMessage("");
+  };
+
+  const formatSize = (size) => {
+
+    if(size < 1024)
+    {
+      return `${size} B`;
+    }
+
+    if(size < 1024 * 1024)
+    {
+      return `${(size / 1024).toFixed(1)} KB`;
+    }
+
+    return `${(size / (1024 * 1024)).toFixed(2)} MB`;
+  };
+
 }
