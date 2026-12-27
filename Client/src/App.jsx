@@ -67,4 +67,58 @@ function App()
     return `${(size / (1024 * 1024)).toFixed(2)} MB`;
   };
 
+  const uploadFiles = async () => {
+
+    if(files.length === 0)
+    {
+      setMessage("Please select your website files first.");
+      setStatus("error");
+      return;
+    }
+
+    const hasIndex = files.some(
+      (file) => file.name.toLowerCase() === "index.html"
+    );
+
+    if(!hasIndex)
+    {
+      setMessage("Your website must contain an index.html file.");
+      setStatus("error");
+      return;
+    }
+    
+    const formData = new FormData();
+
+    files.forEach((file) => {
+      formData.append("websitefiles", file, file.webkitRelativePath || file.name);
+    });
+
+    try
+    {
+      setStatus('Uploading...');
+      setMessage('Uploading your website...');
+
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/upload`, {
+            method: 'POST',
+            body: formData
+      });
+
+      const result = await response.json();
+
+      if(!response.ok)
+      {
+        throw new Error(result.message || "Upload failed.");
+      }
+
+      setStatus("success");
+      setMessage(result.message || "Website uploaded successfully!");
+    }
+    catch(error)
+    {
+      setStatus('error');
+      setMessage(error.message || 'Something went wrong.');
+    }
+  };
+
+  
 }
