@@ -455,7 +455,7 @@ function App()
           </button>
 
           <p className="mt-4 text-center text-xs text-slate-500">
-            🔒 Your files are sent securely to your deployment backend.
+            🔒 Your website files are securely stored in Amazon S3
           </p>
 
         </section>
