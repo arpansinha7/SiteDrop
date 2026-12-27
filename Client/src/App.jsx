@@ -6,6 +6,7 @@ function App()
   const [ dragging, setDragging ] = useState(false);
   const [ status, setStatus ] = useState("idle");
   const [ message, setMessage ] = useState("");
+  const [ websiteUrl, setWebsiteUrl ] = useState("");
   const fileRef = useRef(null);
   const folderRef = useRef(null);
 
@@ -36,20 +37,23 @@ function App()
 
     if(valid.length !== selected.length)
     {
-      setMessage("Only HTML, CSS and JS files are supported.");
+      setMessage("Unsupported file type.");
+      setStatus('error');
     }
     else
     {
       setMessage("");
+      setStatus('idle');
     }
 
-    setStatus("idle");
+    setWebsiteUrl('');
   };
 
   const removeFile = (index) => {
     setFiles((previousFiles) => previousFiles.filter((_, i) => i != index));
     setStatus("idle");
     setMessage("");
+    setWebsiteUrl("");
   };
 
   const formatSize = (size) => {
@@ -87,15 +91,32 @@ function App()
       return;
     }
     
+    if(files.length > 50)
+    {
+      setMessage('You can upload a maximum of 50 files.');
+      setStatus('error');
+      return;
+    }
+
+    const oversizedFile = files.find(
+      (file) => file.size > 5 * 1024 * 1024
+    );
+
+    if(oversizedFile)
+    {
+      setMessage(`${oversizedFile.name} exceeds the 5MB file limit.`);
+      setStatus('error');
+      return;
+    }
     const formData = new FormData();
 
     files.forEach((file) => {
-      formData.append("websitefiles", file, file.webkitRelativePath || file.name);
+      formData.append("websiteFiles", file, file.webkitRelativePath || file.name);
     });
 
     try
     {
-      setStatus('Uploading...');
+      setStatus('uploading');
       setMessage('Uploading your website...');
 
       const response = await fetch(`${import.meta.env.VITE_API_URL}/upload`, {
@@ -112,13 +133,28 @@ function App()
 
       setStatus("success");
       setMessage(result.message || "Website uploaded successfully!");
+      setWebsiteUrl(result.websiteUrl);
     }
     catch(error)
     {
       setStatus('error');
       setMessage(error.message || 'Something went wrong.');
     }
+  
   };
+
+      const copyUrl = async () => {
+      
+      try
+      {
+        await navigator.clipboard.writeText(websiteUrl);
+        setMessage('Website URL copied successfully.');
+      }
+      catch
+      {
+        setMessage('Unable to copy URL. Please copy it manually.');
+      }
+    };  
 
   return(
     <div className="min-h-screen w-full bg-slate-950 text-slate-100">
@@ -382,7 +418,32 @@ function App()
             </div>
 
           )}
-
+          
+          {websiteUrl && (
+            <div className="mt-5 rounded-xl border border-green-500/20 bg-green-500/5 p-4">
+            
+              <p className="mb-3 text-sm font-semibold text-green-400">
+                🚀 Your website is live!
+              </p>
+                    
+              <a
+                href={websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="break-all text-sm text-sky-400 underline"
+              >
+                {websiteUrl}
+              </a>
+                    
+              <button
+                type="button"
+                onClick={copyUrl}
+                className="mt-4 w-full rounded-lg border border-green-500/30 bg-green-500/10 py-2.5 text-sm font-semibold text-green-400"
+              >
+                Copy Website URL
+              </button>      
+            </div>
+          )}
 
           <button
             type="button"
