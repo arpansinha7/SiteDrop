@@ -157,14 +157,14 @@ function App()
     };  
 
   return(
-    <div className="min-h-screen w-full bg-slate-950 text-slate-100">
+    <div className="min-h-screen w-full bg-[#F7F7F2] text-[#202923]">
 
 
-      <header className="border-b border-slate-800">
+      <header className="border-b border-[#E1E4DC]">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
 
           <div className="flex items-center gap-3">
-            <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 text-xl font-bold">
+            <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#315C49] text-xl font-bold text-white">
               S
             </div>
 
@@ -173,10 +173,9 @@ function App()
             </h1>
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-slate-400">
-            <span className="h-2 w-2 rounded-full bg-green-400"></span>
-            AWS Deployment Portal
-          </div>
+          <a href="#about" className="text-sm font-medium text-[#52645A] transition hover:text-[#315C49]">
+            About
+           </a> 
 
         </div>
       </header>
@@ -185,29 +184,17 @@ function App()
       <main className="mx-auto max-w-3xl px-5 py-16">
 
 
-        <section className="mb-10 text-center">
-
-          <p className="mb-4 text-xs font-bold tracking-[0.25em] text-sky-400">
-            STATIC WEBSITE DEPLOYMENT
-          </p>
-
-          <h2 className="text-4xl font-bold tracking-tight sm:text-6xl">
-            Your website.
-            <br />
-
-            <span className="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">
-              One upload away.
-            </span>
+        <section className="mb-10">
+          <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            Deploy your website
           </h2>
 
-          <p className="mx-auto mt-5 max-w-lg text-sm leading-7 text-slate-400 sm:text-base">
-            Upload your HTML, CSS and JavaScript files.
-            Let SiteDrop handle the deployment to the cloud.
+          <p className="mt-4 text-base text-[#667269]">
+            Upload your static website and get a shareable URL.
           </p>
-
         </section>
 
-        <section className="rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow-2xl sm:p-8">
+        <section className="rounded-xl border border-[#E1E4DC] bg-white p-5 sm:p-8">
 
           <div className="mb-6 flex items-center justify-between">
 
@@ -216,12 +203,12 @@ function App()
                 Upload your website
               </h3>
 
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="mt-1 text-sm text-[#78847B]">
                 Select files or upload an entire folder.
               </p>
             </div>
 
-            <span className="text-3xl text-sky-400">☁</span>
+            <span className="text-3xl text-[#47745A]">☁</span>
 
           </div>
 
@@ -236,12 +223,12 @@ function App()
               setDragging(false);
               addFiles(event.dataTransfer.files);
             }}
-            className={`rounded-xl border-2 border-dashed px-5 py-12 text-center transition ${
-              dragging ? "border-sky-400 bg-sky-400/10" : "border-slate-600 bg-slate-800/40 hover:border-sky-500"
+            className={`rounded-xl border border-dashed px-5 py-12 text-center transition ${
+              dragging ? "border-[#47745A] bg-[#EDF3ED]" : "border-[#AAB9AD] bg-[#F8FAF7] hover:border-[#47745A]"
             }`}
           >
 
-            <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-sky-400/10 text-3xl text-sky-400">
+            <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-[#EDF1EB] text-3xl text-[#47745A]">
               ↑
             </div>
 
@@ -249,7 +236,7 @@ function App()
               Drag and drop your files here
             </h4>
 
-            <p className="mt-2 text-sm text-slate-400">
+            <p className="mt-2 text-sm text-[#78847B]">
               or choose files from your computer
             </p>
 
@@ -259,7 +246,7 @@ function App()
               <button
                 type="button"
                 onClick={() => fileRef.current.click()}
-                className="rounded-lg border border-slate-600 bg-slate-800 px-5 py-2.5 text-sm font-medium hover:border-sky-400"
+                className="rounded-md border border-[#D5DDD4] bg-white px-5 py-2.5 text-sm font-medium text-[#34463A] transition hover:bg-[#EDF1EB]"
               >
                 Select Files
               </button>
@@ -267,7 +254,7 @@ function App()
               <button
                 type="button"
                 onClick={() => folderRef.current.click()}
-                className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold hover:bg-blue-500"
+                className="rounded-md bg-[#315C49] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#254936]"
               >
                 Select Folder
               </button>
@@ -299,7 +286,7 @@ function App()
               }}
             />
 
-            <p className="mt-6 text-xs text-slate-500">
+            <p className="mt-6 text-xs text-[#78847B]">
               Supported formats: HTML, CSS and JS
             </p>
 
@@ -314,7 +301,7 @@ function App()
                 Selected files
               </h4>
 
-              <span className="rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-400">
+              <span className="rounded-full bg-[#EDF1EB] px-3 py-1 text-xs text-[#667269]">
                 {files.length} files
               </span>
 
@@ -322,15 +309,15 @@ function App()
 
             {files.length === 0 ? (
 
-              <div className="rounded-xl border border-slate-800 py-9 text-center">
+              <div className="rounded-xl border border-[#E1E4DC] bg-[#F8FAF7] py-9 text-center">
 
                 <p className="text-3xl">📁</p>
 
-                <p className="mt-3 text-sm text-slate-300">
+                <p className="mt-3 text-sm text-[#34463A]">
                   No files selected yet
                 </p>
 
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-[#78847B]">
                   Your selected files will appear here.
                 </p>
 
@@ -344,12 +331,12 @@ function App()
 
                   <div
                     key={`${file.webkitRelativePath || file.name}-${index}`}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-800/70 p-3"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-[#E1E4DC] bg-white p-3"
                   >
 
                     <div className="flex min-w-0 items-center gap-3">
 
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-slate-700 text-lg">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#EDF1EB] text-lg">
                         {file.name.toLowerCase().endsWith(".html")
                           ? "🌐"
                           : file.name.toLowerCase().endsWith(".css")
@@ -363,7 +350,7 @@ function App()
                           {file.name}
                         </p>
 
-                        <p className="break-all text-xs text-slate-500">
+                        <p className="break-all text-xs text-[#78847B]">
                           {file.webkitRelativePath || file.name}
                         </p>
 
@@ -373,7 +360,7 @@ function App()
 
                     <div className="flex shrink-0 items-center gap-3">
 
-                      <span className="text-xs text-slate-400">
+                      <span className="text-xs text-[#667269]">
                         {formatSize(file.size)}
                       </span>
 
@@ -381,7 +368,7 @@ function App()
                         type="button"
                         disabled={status === "uploading"}
                         onClick={() => removeFile(index)}
-                        className="text-xl text-slate-500 hover:text-red-400 disabled:opacity-40"
+                        className="text-xl text-[#78847B] transition hover:text-red-500 disabled:opacity-40"
                       >
                         ×
                       </button>
@@ -404,10 +391,10 @@ function App()
             <div
               className={`mt-5 rounded-lg p-3 text-sm ${
                 status === "success"
-                  ? "bg-green-500/10 text-green-400"
+                  ? "bg-[#EDF3ED] text-[#315C49]"
                   : status === "error"
-                  ? "bg-red-500/10 text-red-400"
-                  : "bg-sky-500/10 text-sky-300"
+                  ? "bg-red-50 text-red-700"
+                  : "bg-[#EDF1F5] text-[#42617A]"
               }`}
             >
               {status === "uploading" && "⏳ "}
@@ -420,9 +407,9 @@ function App()
           )}
           
           {websiteUrl && (
-            <div className="mt-5 rounded-xl border border-green-500/20 bg-green-500/5 p-4">
+            <div className="mt-5 rounded-xl border border-[#D5E3D6] bg-[#F1F6F0] p-4">
             
-              <p className="mb-3 text-sm font-semibold text-green-400">
+              <p className="mb-3 text-sm font-semibold text-[#315C49]">
                 🚀 Your website is live!
               </p>
                     
@@ -430,7 +417,7 @@ function App()
                 href={websiteUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="break-all text-sm text-sky-400 underline"
+                className="break-all text-sm text-[#47745A] underline"
               >
                 {websiteUrl}
               </a>
@@ -438,7 +425,7 @@ function App()
               <button
                 type="button"
                 onClick={copyUrl}
-                className="mt-4 w-full rounded-lg border border-green-500/30 bg-green-500/10 py-2.5 text-sm font-semibold text-green-400"
+                className="mt-4 w-full rounded-md border border-[#C9D9CA] bg-white py-2.5 text-sm font-semibold text-[#315C49] transition hover:bg-[#EDF3ED]"
               >
                 Copy Website URL
               </button>      
@@ -449,18 +436,31 @@ function App()
             type="button"
             onClick={uploadFiles}
             disabled={files.length === 0 || status === "uploading"}
-            className="mt-6 w-full rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 py-4 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/20 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
+            className="mt-6 w-full rounded-md bg-[#315C49] py-3.5 text-sm font-semibold text-white transition hover:bg-[#254936] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {status === "uploading"? "Uploading...": "↑  Upload Website"}
           </button>
 
-          <p className="mt-4 text-center text-xs text-slate-500">
+          <p className="mt-4 text-center text-xs text-[#78847B]">
             🔒 Your website files are securely stored in Amazon S3
           </p>
 
         </section>
 
-        <footer className="mt-8 flex justify-center text-xs text-slate-500">
+        <section id="about" className="mt-10 border-t border-[#E1E4DC] pt-8">
+          <h3 className="text-xl font-semibold">
+            About SiteDrop
+          </h3>
+
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-[#667269]">
+                SiteDrop is a static website deployment platform
+                that lets you upload your website files and make your
+                site accessible through a public URL. Built using AWS
+                S3 and CloudFront.
+          </p>
+        </section>
+
+        <footer className="mt-10 border-t border-[#E1E4DC] py-6 text-center text-xs text-[#78847B]">
           <span>Powered by AWS ☁️</span>
         </footer>
 
