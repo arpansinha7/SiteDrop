@@ -119,10 +119,14 @@ function App()
       setStatus('uploading');
       setMessage('Uploading your website...');
 
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/upload`, {
+      const API_URL = import.meta.env.VITE_API_URL;
+      const response = await fetch(`${API_URL}/upload`, {
             method: 'POST',
             body: formData
       });
+
+
+      console.log(`${API_URL}`);
 
       const result = await response.json();
 
