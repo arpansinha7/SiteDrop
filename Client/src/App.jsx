@@ -126,8 +126,6 @@ function App()
       });
 
 
-      console.log(`${API_URL}`);
-
       const result = await response.json();
 
       if(!response.ok)
